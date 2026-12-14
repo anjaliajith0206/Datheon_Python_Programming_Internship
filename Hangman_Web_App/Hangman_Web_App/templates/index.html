@@ -1,0 +1,76 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Hangman - Word Guessing Game</title>
+    <link rel="stylesheet" href="{{ url_for('static', filename='style.css') }}">
+</head>
+<body>
+    <main class="app-shell">
+        <header class="topbar">
+            <div class="brand-mark">H</div>
+            <div>
+                <p class="eyebrow">WORD GUESSING GAME</p>
+                <h1>Hangman</h1>
+            </div>
+            <span class="dataset-tag">TXT DATASET</span>
+        </header>
+
+        <section class="game-card">
+            <div class="intro">
+                <h2>Can you save the character?</h2>
+                <p>Guess the hidden word one letter at a time. You have six incorrect guesses.</p>
+            </div>
+
+            <div class="game-layout">
+                <section class="visual-panel" aria-label="Hangman drawing">
+                    <div class="gallows">
+                        <div class="gallows-base"></div>
+                        <div class="gallows-pole"></div>
+                        <div class="gallows-top"></div>
+                        <div class="gallows-rope"></div>
+                        <div class="person">
+                            <div class="part head"></div>
+                            <div class="part body"></div>
+                            <div class="part arm-left"></div>
+                            <div class="part arm-right"></div>
+                            <div class="part leg-left"></div>
+                            <div class="part leg-right"></div>
+                        </div>
+                    </div>
+                    <div class="attempts">
+                        <span class="attempt-number" id="attempts">6</span>
+                        <span>attempts remaining</span>
+                    </div>
+                </section>
+
+                <section class="play-panel">
+                    <div class="status-row">
+                        <span class="section-label">GUESS THE WORD</span>
+                        <span class="word-length" id="word-length">-- letters</span>
+                    </div>
+                    <div class="word-display" id="word-display" aria-live="polite">_ _ _ _</div>
+
+                    <p class="message" id="message" role="status">Choose a letter to begin!</p>
+
+                    <div class="keyboard" id="keyboard" aria-label="Letter keyboard"></div>
+
+                    <div class="wrong-area">
+                        <span class="section-label">INCORRECT LETTERS</span>
+                        <span id="wrong-letters" class="wrong-letters">None</span>
+                    </div>
+
+                    <button class="new-game-btn" id="new-game">↻ New Game</button>
+                </section>
+            </div>
+        </section>
+
+        <footer>
+            <span>Powered by Python, Flask, HTML, CSS & JavaScript</span>
+            <span id="dataset-info">Loading word dataset…</span>
+        </footer>
+    </main>
+    <script src="{{ url_for('static', filename='game.js') }}"></script>
+</body>
+</html>
